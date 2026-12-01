@@ -35,27 +35,27 @@ const services = [
 const steps = [
   {
     number: "01",
-    title: "Cuéntanos qué ocurrió",
+    title: "Revisión de evidencias",
     description:
-      "Escuchamos tu experiencia y conocemos cómo sucedió la estafa, el fraude o la pérdida de tus recursos.",
+      "Revisamos a detalle las evidencias de lo que pasó, conversaciones, comprobantes de pago, para evaluar si aún se puede hacer algo..",
   },
   {
     number: "02",
-    title: "Revisamos tu información",
+    title: "Alternativas disponibles",
     description:
-      "Analizamos los datos, comprobantes y documentos que tengas disponibles para comprender mejor tu situación.",
+      "Te brindamos un informe detallado de la situación actual para explicarte las alternativas disponibles para lograr la recuperación, se te explica que se puede hacer y si tiene algún costo, tu decides si deseas continuar.",
   },
   {
     number: "03",
-    title: "Identificamos posibles alternativas",
+    title: "Iniciamos la aclaración",
     description:
-      "Exploramos las opciones que podrían estar disponibles y te explicamos sus posibilidades y limitaciones.",
+      "Te enviamos la aclaración para que la puedas revisar a detalle y veas todos los puntos a tu favor que tenemos y como aprovecharlos.",
   },
   {
     number: "04",
-    title: "Te orientamos en los siguientes pasos",
+    title: "Conclusion",
     description:
-      "Te brindamos acompañamiento y orientación durante las etapas que se hayan acordado para tu caso.",
+      "Con la resolución final te damos el acompañamiento en todo momento hasta que se logre la recuperación, en caso de que sea posible.",
   },
 ];
 
@@ -130,7 +130,7 @@ function Hero() {
           </h1>
 
           <p className="hero-description">
-            Te acompañamos a explorar alternativas para tus activos,
+            añamos a explorar alternativas para tus activos,
             comprender tus opciones y encontrar posibles caminos
             según tu situación.
           </p>
@@ -297,9 +297,9 @@ function ProcessSection() {
           <div>
             <span className="eyebrow">¿QUÉ SUCEDE DESPUÉS DE CONTACTARNOS?</span>
             <h2>
-              Te acompañamos
+              te acompañamos
               <br />
-              <em>paso a paso.</em>
+              <em>paso a paso en este PROCESO.</em>
             </h2>
           </div>
 

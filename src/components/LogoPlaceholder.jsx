@@ -13,8 +13,9 @@ export default function LogoPlaceholder() {
       </span>
 
       <span className="brand-copy">
-        <strong>ARF</strong>
-        <small>servicio de asesoria finanicera </small>
+        <strong>ARF:</strong>
+      
+        <strong>apoyo para Recuperación por Fraude</strong> 
       </span>
     </a>
   );
