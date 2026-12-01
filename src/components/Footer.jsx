@@ -76,7 +76,7 @@ function Footer() {
 
       <div className={`container ${styles.footerBottom}`}>
         <span>
-          © {new Date().getFullYear()} SAF. Todos los derechos reservados.
+          © {new Date().getFullYear()} ARF. Todos los derechos reservados.
         </span>
 
         <a href="/#inicio">

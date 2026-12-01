@@ -109,20 +109,19 @@ function EmojiTicker() {
   );
 }
 
-
 function Hero() {
   return (
-    <section className="saf-hero" id="inicio">
+    <section className="ARF-hero" id="inicio">
       <div className="hero-orbit hero-orbit-one" />
       <div className="hero-orbit hero-orbit-two" />
 
       <div className="container hero-layout">
         <div className="hero-content">
           <div className="hero-label">
-            <span className="hero-label-dot" />
-            SERVICIO DE ASESORÍA FINANCIERA
+          
+            
           </div>
-
+        
           <h1>
             Cada situación
             tiene un camino
@@ -154,8 +153,8 @@ function Hero() {
           <div className="hero-floating-note">
             <span>✳</span>
             <div>
-              <strong>SAF</strong>
-              <small>Orientación personalizada</small>
+              <strong>ARF</strong>
+              <small>Apoyo para Recuperación por Fraude</small>
             </div>
           </div>
         </div>
@@ -191,7 +190,7 @@ function IntroSection() {
               Si realizaste una transferencia, invertiste en una plataforma
               o entregaste dinero y después descubriste que podría tratarse
               de una estafa, es normal que tengas dudas sobre qué hacer.
-              En SAF te escuchamos y te ayudamos a explorar posibles
+              En ARF te escuchamos y te ayudamos a explorar posibles
               alternativas.
             </p>
           </div>
@@ -259,7 +258,7 @@ function ServicesSection() {
               key={service.number}
             >
               <div className="service-panel-top">
-                <span>{service.number} / SAF</span>
+                <span>{service.number} / ARF</span>
                 <span className="service-panel-icon">{service.icon}</span>
               </div>
 
@@ -347,7 +346,7 @@ function ProcessSection() {
         </div>
 
         <p className="process-disclaimer">
-          La orientación de SAF no garantiza la recuperación del dinero.
+          La orientación de ARF no garantiza la recuperación del dinero.
           Las alternativas dependen de las circunstancias de cada caso.
         </p>
       </div>
@@ -392,7 +391,7 @@ function ContactSection() {
     }
 
     const message = [
-      "Hola, SAF. Me gustaría recibir orientación sobre una situación en la que perdí dinero.",
+      "Hola, ARF. Me gustaría recibir orientación sobre una situación en la que perdí dinero.",
       "",
       `Nombre: ${form.nombre}`,
       `Teléfono: ${form.telefono}`,

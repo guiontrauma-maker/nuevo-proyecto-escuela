@@ -13,7 +13,7 @@ export default function LogoPlaceholder() {
       </span>
 
       <span className="brand-copy">
-        <strong>SAF</strong>
+        <strong>ARF</strong>
         <small>servicio de asesoria finanicera </small>
       </span>
     </a>

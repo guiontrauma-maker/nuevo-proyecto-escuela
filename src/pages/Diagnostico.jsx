@@ -214,7 +214,7 @@ export default function Diagnostico() {
           <div className="diagnostic-hero-pattern" />
 
           <div className="diagnostic-hero-inner">
-            <span className="diagnostic-eyebrow">SAF / DIAGNÓSTICO</span>
+            <span className="diagnostic-eyebrow">ARF / DIAGNÓSTICO</span>
 
             <h1>
               Entender tu caso
@@ -245,7 +245,7 @@ export default function Diagnostico() {
             <div className="diagnostic-art-orbit diagnostic-art-orbit-two" />
 
             <div className="diagnostic-art-caption">
-              <span>SAF</span>
+              <span>ARF</span>
               <span>ORIENTACIÓN INICIAL</span>
             </div>
 
@@ -282,7 +282,7 @@ export default function Diagnostico() {
             </div>
 
             <div className="diagnostic-art-stamp">
-              <span>SAF</span>
+              <span>ARF</span>
               <small>ORIENTACIÓN</small>
             </div>
           </div>
@@ -493,7 +493,7 @@ export default function Diagnostico() {
                     <div className="diagnostic-summary">
                       <div className="diagnostic-summary-heading">
                         <span>RESUMEN DE TU CONSULTA</span>
-                        <span>SAF</span>
+                        <span>ARF</span>
                       </div>
 
                       <div className="diagnostic-summary-grid">

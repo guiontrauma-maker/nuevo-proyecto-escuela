@@ -106,7 +106,7 @@ function ServicesHero() {
         <div className="services-hero-copy">
           <span className="services-eyebrow">
             <span className="services-eyebrow-dot" />
-            SERVICIOS DE SAF
+            SERVICIOS DE ARF
           </span>
 
           <h1>
@@ -146,7 +146,7 @@ function ServicesHero() {
           <div className="hero-document hero-document-front">
             <div className="document-heading">
               <span className="document-symbol">R</span>
-              <span>SAF</span>
+              <span>ARF</span>
             </div>
 
             <div className="document-status">

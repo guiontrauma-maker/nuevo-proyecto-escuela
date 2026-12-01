@@ -4,11 +4,11 @@ import "./TerminosCondiciones.css";
 const secciones = [
   {
     id: "servicio",
-    titulo: "¿Qué es SAF?",
+    titulo: "¿Qué es ARF?",
     contenido: (
       <>
         <p>
-          SAF es una iniciativa privada de orientación y
+          ARF es una iniciativa privada de orientación y
           acompañamiento para personas que desean explorar opciones
           relacionadas con sus fondos, recursos, inversiones, cuentas,
           saldos u otros activos.
@@ -46,7 +46,7 @@ const secciones = [
     contenido: (
       <>
         <p>
-          Cada situación es diferente. SAF no garantiza la
+          Cada situación es diferente. ARF no garantiza la
           recuperación de dinero, fondos, inversiones, bienes ni ningún
           otro activo, ni promete un resultado, plazo o desenlace específico.
         </p>
@@ -149,7 +149,7 @@ const secciones = [
           propias condiciones y políticas.
         </p>
         <p>
-          SAF no controla la disponibilidad ni todos los aspectos
+          ARF no controla la disponibilidad ni todos los aspectos
           del funcionamiento de plataformas externas. Si decides utilizarlas,
           revisa sus condiciones antes de compartir información.
         </p>
@@ -220,7 +220,7 @@ export default function TerminosCondiciones() {
         <section className="terms-hero">
           <div className="terms-container">
             <span className="terms-eyebrow">
-              SAF · CLARIDAD Y CONFIANZA
+              ARF · CLARIDAD Y CONFIANZA
             </span>
 
             <h1>
@@ -235,7 +235,7 @@ export default function TerminosCondiciones() {
 
             <div className="terms-update">
               <span />
-              Última actualización: [día, mes y año]
+              Última actualización: [04/11/2026]
             </div>
           </div>
         </section>
@@ -277,7 +277,7 @@ export default function TerminosCondiciones() {
 
               <p className="terms-intro">
                 Estos términos describen las condiciones generales de uso
-                del sitio web de SAF. Al navegar por la página,
+                del sitio web de ARF. Al navegar por la página,
                 puedes consultar su contenido; el envío de una consulta
                 no implica por sí solo la contratación de un servicio.
                 Cualquier servicio específico deberá tener su propio alcance

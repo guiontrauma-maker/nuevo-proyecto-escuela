@@ -29,7 +29,7 @@ const questions = [
   {
     question: "¿La primera consulta tiene algún costo?",
     answer:
-      "Las condiciones y los posibles costos deben confirmarse directamente con el equipo de SAF antes de iniciar cualquier servicio.",
+      "Las condiciones y los posibles costos deben confirmarse directamente con el equipo de ARF antes de iniciar cualquier servicio.",
   },
   {
     question: "¿Cuánto tiempo puede tomar el proceso?",
@@ -37,7 +37,7 @@ const questions = [
       "El tiempo depende del tipo de activo, la información disponible y las circunstancias de cada caso.",
   },
   {
-    question: "¿Cómo puedo comunicarme con SAF?",
+    question: "¿Cómo puedo comunicarme con ARF?",
     answer:
       "Puedes completar el formulario de esta página para preparar una consulta por WhatsApp y un asesor se pondra en contacto contigo.",
   },
@@ -96,7 +96,7 @@ function ConsultationForm() {
     }
 
     const message = [
-      "Hola, quiero recibir asesoría de SAF.",
+      "Hola, quiero recibir asesoría de ARF.",
       "",
       `Nombre: ${form.name}`,
       `Correo electrónico: ${form.email}`,
