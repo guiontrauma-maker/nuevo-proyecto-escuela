@@ -37,25 +37,25 @@ const steps = [
     number: "01",
     title: "Revisión de evidencias",
     description:
-      "Revisamos a detalle las evidencias de lo que pasó, conversaciones, comprobantes de pago, para evaluar si aún se puede hacer algo..",
+      "Revisamos a detalle las evidencias de lo que pasó, conversaciones y comprobantes de pago, para evaluar si aún se puede hacer algo.",
   },
   {
     number: "02",
     title: "Alternativas disponibles",
     description:
-      "Te brindamos un informe detallado de la situación actual para explicarte las alternativas disponibles para lograr la recuperación, se te explica que se puede hacer y si tiene algún costo, tu decides si deseas continuar.",
+      "Te brindamos un informe detallado de la situación actual para explicarte las alternativas disponibles. Se te explica qué se puede hacer y si tiene algún costo; tú decides si deseas continuar.",
   },
   {
     number: "03",
     title: "Iniciamos la aclaración",
     description:
-      "Te enviamos la aclaración para que la puedas revisar a detalle y veas todos los puntos a tu favor que tenemos y como aprovecharlos.",
+      "Te enviamos la aclaración para que la puedas revisar a detalle y veas los puntos a tu favor y cómo aprovecharlos.",
   },
   {
     number: "04",
-    title: "Conclusion",
+    title: "Conclusión",
     description:
-      "Con la resolución final te damos el acompañamiento en todo momento hasta que se logre la recuperación, en caso de que sea posible.",
+      "Con la resolución final te damos acompañamiento en todo momento hasta que se logre la recuperación, en caso de que sea posible.",
   },
 ];
 
@@ -64,7 +64,9 @@ function useReveal() {
     const elements = document.querySelectorAll(".saf-home .reveal");
 
     if (!("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-visible"));
+      elements.forEach((element) =>
+        element.classList.add("is-visible")
+      );
       return;
     }
 
@@ -96,7 +98,7 @@ function EmojiTicker() {
   ];
 
   return (
-    <div className="emoji-ticker" aria-label="Enfoque de SAF">
+    <div className="emoji-ticker" aria-label="Enfoque de ARF">
       <div className="ticker-track">
         {[...items, ...items].map((item, index) => (
           <span className="ticker-item" key={`${item}-${index}`}>
@@ -110,6 +112,43 @@ function EmojiTicker() {
 }
 
 function Hero() {
+  const [form, setForm] = useState({
+    nombre: "",
+    telefono: "",
+    correo: "",
+    horarioDesde: "",
+    horarioHasta: "",
+    cantidad: "",
+    tiempo: "",
+  });
+
+  const updateField = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const message = [
+      "Hola, ARF. Me gustaría recibir orientación sobre mi situación.",
+      "",
+      `Nombre del cliente: ${form.nombre}`,
+      `Número de teléfono: ${form.telefono}`,
+      `Correo electrónico: ${form.correo}`,
+      `Horario en el que se le puede contactar: ${form.horarioDesde} a ${form.horarioHasta}`,
+      `¿Cuánto dinero perdió?: ${form.cantidad}`,
+      `¿Hace cuánto tiempo ocurrió?: ${form.tiempo}`,
+    ].join("\n");
+
+    const url = `https://wa.me/52${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section className="ARF-hero" id="inicio">
       <div className="hero-orbit hero-orbit-one" />
@@ -117,11 +156,8 @@ function Hero() {
 
       <div className="container hero-layout">
         <div className="hero-content">
-          <div className="hero-label">
-          
-            
-          </div>
-        
+          <div className="hero-label"></div>
+
           <h1>
             Cada situación
             tiene un camino
@@ -130,118 +166,165 @@ function Hero() {
           </h1>
 
           <p className="hero-description">
-            añamos a explorar alternativas para tus activos,
+            Acompañamos a explorar alternativas para tus activos,
             comprender tus opciones y encontrar posibles caminos
             según tu situación.
           </p>
 
           <div className="hero-note">
             <span className="note-icon">✳</span>
-            <span>Atención personalizada y comunicación clara.</span>
+            <span>
+              Atención personalizada y comunicación clara.
+            </span>
           </div>
         </div>
 
-        {/* ÁREA DE IMAGEN DEL HERO */}
-        <div className="hero-visual">
-          <div className="hero-image-frame">
-            <img
-              src="/images/inicio-hero.png"
-              alt="Imagen representativa del servicio de asesoría financiera"
-            />
-          </div>
-
-          <div className="hero-floating-note">
-            <span>✳</span>
-            <div>
-              <strong>ARF</strong>
-              <small>Apoyo para Recuperación por Fraude</small>
+        <div className="hero-visual hero-form-visual">
+          <form
+            className="contact-form hero-contact-form"
+            onSubmit={handleSubmit}
+          >
+            <div className="form-heading">
+              <span className="eyebrow">PRIMER CONTACTO ✳</span>
+              <h3>Cuéntanos tu situación</h3>
+              <p>
+                Completa estos seis datos para que podamos
+                conocer tu caso y contactarte.
+              </p>
             </div>
-          </div>
+
+            <div className="form-grid">
+              <label className="field">
+                <span>1. Nombre del cliente *</span>
+                <input
+                  name="nombre"
+                  value={form.nombre}
+                  onChange={updateField}
+                  placeholder="Nombre completo"
+                  autoComplete="name"
+                  required
+                />
+              </label>
+
+              <label className="field">
+                <span>2. Número de teléfono *</span>
+                <input
+                  name="telefono"
+                  type="tel"
+                  value={form.telefono}
+                  onChange={updateField}
+                  placeholder="Número de teléfono"
+                  autoComplete="tel"
+                  required
+                />
+              </label>
+
+              <label className="field field-full">
+                <span>3. Correo electrónico *</span>
+                <input
+                  name="correo"
+                  type="email"
+                  value={form.correo}
+                  onChange={updateField}
+                  placeholder="tunombre@correo.com"
+                  autoComplete="email"
+                  required
+                />
+              </label>
+
+              <div className="field field-full">
+                <span>
+                  4. Horario en el que se le puede contactar *
+                </span>
+
+                <div className="hero-time-fields">
+                  <label>
+                    <small>Desde</small>
+                    <input
+                      name="horarioDesde"
+                      type="time"
+                      value={form.horarioDesde}
+                      onChange={updateField}
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    <small>Hasta</small>
+                    <input
+                      name="horarioHasta"
+                      type="time"
+                      value={form.horarioHasta}
+                      onChange={updateField}
+                      required
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <label className="field">
+                <span>5. ¿Cuánto dinero perdió? *</span>
+                <input
+                  name="cantidad"
+                  type="number"
+                  min="1"
+                  step="0.01"
+                  value={form.cantidad}
+                  onChange={updateField}
+                  placeholder="Cantidad aproximada"
+                  required
+                />
+              </label>
+
+              <label className="field">
+                <span>6. ¿Hace cuánto tiempo ocurrió? *</span>
+                <select
+                  name="tiempo"
+                  value={form.tiempo}
+                  onChange={updateField}
+                  required
+                >
+                  <option value="">Selecciona una opción</option>
+                  <option value="Hace menos de una semana">
+                    Menos de una semana
+                  </option>
+                  <option value="Entre una semana y un mes">
+                    De 1 semana a 1 mes
+                  </option>
+                  <option value="Entre 1 y 3 meses">
+                    De 1 a 3 meses
+                  </option>
+                  <option value="Entre 3 y 6 meses">
+                    De 3 a 6 meses
+                  </option>
+                  <option value="Entre 6 meses y 1 año">
+                    De 6 meses a 1 año
+                  </option>
+                  <option value="Hace más de un año">
+                    Más de un año
+                  </option>
+                </select>
+              </label>
+            </div>
+
+            <button className="form-submit" type="submit">
+              <span>💬</span>
+              Enviar datos por WhatsApp
+              <span className="submit-arrow">↗</span>
+            </button>
+
+            <p className="form-footnote">
+              WhatsApp se abrirá para que revises el mensaje
+              y decidas enviarlo. El envío no se realiza automáticamente.
+            </p>
+          </form>
         </div>
       </div>
 
       <div className="hero-bottomline container">
         <span>ATENCIÓN PERSONALIZADA</span>
         <span className="hero-bottom-symbol">✳</span>
-        <a href="#enfoque">CONOCE NUESTRO ENFOQUE ↓</a>
-      </div>
-    </section>
-  );
-}
-
-
-function IntroSection() {
-  return (
-    <section className="intro-section section-anchor" id="enfoque">
-      <div className="container">
-        <div className="intro-top reveal">
-          <div>
-            <span className="eyebrow">CUANDO ALGO NO SALE COMO ESPERABAS</span>
-            <h2>
-              No estás obligado
-              <br />
-              a tener todas las <em>respuestas.</em>
-            </h2>
-          </div>
-
-          <div className="intro-top-copy">
-            <span className="intro-quote">“</span>
-            <p>
-              Si realizaste una transferencia, invertiste en una plataforma
-              o entregaste dinero y después descubriste que podría tratarse
-              de una estafa, es normal que tengas dudas sobre qué hacer.
-              En ARF te escuchamos y te ayudamos a explorar posibles
-              alternativas.
-            </p>
-          </div>
-        </div>
-
-        <div className="editorial-bento">
-          <article className="bento-card bento-large reveal">
-            <div className="bento-large-top">
-              <span>01 / COMPRENDER</span>
-              <span>🔎</span>
-            </div>
-            <div className="bento-large-content">
-              <h3>Primero queremos conocer lo que te sucedió.</h3>
-              <p>
-                Escuchamos tu experiencia y revisamos la información
-                disponible para entender las características de tu caso.
-              </p>
-            </div>
-            <span className="bento-decoration">SAF.</span>
-          </article>
-
-          <article className="bento-card bento-clarity reveal">
-            <span className="bento-mini-label">02 / INFORMACIÓN</span>
-            <span className="bento-big-emoji">📂</span>
-            <h3>Revisamos lo que tienes disponible.</h3>
-            <p>
-              Comprobantes, movimientos, conversaciones y otros datos
-              relacionados con lo ocurrido.
-            </p>
-          </article>
-
-          <article className="bento-card bento-support reveal">
-            <span className="bento-mini-label">03 / ALTERNATIVAS</span>
-            <div className="support-illustration">
-              <span>💡</span>
-            </div>
-            <h3>Exploramos posibles caminos para tu situación.</h3>
-          </article>
-
-          <article className="bento-card bento-statement reveal">
-            <span className="bento-statement-symbol">✳</span>
-            <p>
-              Escuchar.
-              <br />
-              Analizar.
-              <br />
-              Orientar.
-            </p>
-            <span className="bento-mini-label">NUESTRO ENFOQUE</span>
-          </article>
-        </div>
+        <a href="#servicios">CONOCE NUESTROS SERVICIOS ↓</a>
       </div>
     </section>
   );
@@ -259,19 +342,22 @@ function ServicesSection() {
             >
               <div className="service-panel-top">
                 <span>{service.number} / ARF</span>
-                <span className="service-panel-icon">{service.icon}</span>
+                <span className="service-panel-icon">
+                  {service.icon}
+                </span>
               </div>
 
               <div className="service-panel-content">
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-
                 <a href="#contacto">
                   Cuéntanos tu situación <span>↗</span>
                 </a>
               </div>
 
-              <span className="service-watermark">{service.number}</span>
+              <span className="service-watermark">
+                {service.number}
+              </span>
             </article>
           ))}
         </div>
@@ -291,11 +377,17 @@ function ServicesSection() {
 
 function ProcessSection() {
   return (
-    <section className="process-section section-anchor" id="proceso">
+    <section
+      className="process-section section-anchor"
+      id="proceso"
+    >
       <div className="container">
         <div className="process-top reveal">
           <div>
-            <span className="eyebrow">¿QUÉ SUCEDE DESPUÉS DE CONTACTARNOS?</span>
+            <span className="eyebrow">
+              ¿QUÉ SUCEDE DESPUÉS DE CONTACTARNOS?
+            </span>
+
             <h2>
               te acompañamos
               <br />
@@ -327,8 +419,8 @@ function ProcessSection() {
               <div className="process-step-card">
                 <div className="process-step-card-top">
                   <span>{step.number} / ETAPA</span>
-                  <span className="process-step-emoji">{step.icon}</span>
                 </div>
+
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </div>
@@ -338,11 +430,17 @@ function ProcessSection() {
 
         <div className="process-final reveal">
           <span>🌱</span>
+
           <div>
-            <strong>Comencemos por conocer lo que ocurrió.</strong>
+            <strong>
+              Comencemos por conocer lo que ocurrió.
+            </strong>
             <p>Podemos conversar sobre tu situación.</p>
           </div>
-          <a href="#contacto">Contactar <span>↗</span></a>
+
+          <a href="#contacto">
+            Contactar <span>↗</span>
+          </a>
         </div>
 
         <p className="process-disclaimer">
@@ -355,61 +453,23 @@ function ProcessSection() {
 }
 
 function ContactSection() {
-  const [form, setForm] = useState({
-    nombre: "",
-    telefono: "",
-    correo: "",
-    tipoActivo: "",
-    descripcion: "",
-    consentimiento: false,
-  });
+  const message = encodeURIComponent(
+    "Hola, ARF. Me gustaría recibir orientación sobre mi situación."
+  );
 
-  const [error, setError] = useState("");
-
-  const updateField = (event) => {
-    const { name, value, type, checked } = event.target;
-
-    setForm((current) => ({
-      ...current,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-
-    setError("");
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    if (!WHATSAPP_NUMBER) {
-      setError("Falta configurar el número de WhatsApp de SAF.");
-      return;
-    }
-
-    if (!form.consentimiento) {
-      setError("Por favor, autoriza el uso de los datos de tu mensaje.");
-      return;
-    }
-
-    const message = [
-      "Hola, ARF. Me gustaría recibir orientación sobre una situación en la que perdí dinero.",
-      "",
-      `Nombre: ${form.nombre}`,
-      `Teléfono: ${form.telefono}`,
-      `Correo: ${form.correo || "No proporcionado"}`,
-      `Situación: ${form.tipoActivo}`,
-      `Descripción: ${form.descripcion}`,
-    ].join("\n");
-
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
+  const whatsappUrl = `https://wa.me/52${WHATSAPP_NUMBER}?text=${message}`;
 
   return (
-    <section className="contact-section section-anchor" id="contacto">
-      <div className="container contact-layout">
+    <section
+      className="contact-section section-anchor"
+      id="contacto"
+    >
+      <div className="container contact-layout contact-information-only">
         <div className="contact-information reveal">
-          <span className="eyebrow">ESTAMOS PARA ESCUCHARTE</span>
+          <span className="eyebrow">
+            ESTAMOS PARA ESCUCHARTE
+          </span>
+
           <h2>
             Hablemos de
             <br />
@@ -423,132 +483,21 @@ function ContactSection() {
             alternativas que podrías explorar.
           </p>
 
-        </div>
-
-        <form className="contact-form reveal" onSubmit={handleSubmit}>
-          <div className="form-heading">
-            <span className="eyebrow">PRIMER CONTACTO ✳</span>
-            <h3>Cuéntanos qué ocurrió</h3>
-            <p>
-              Completa estos datos para preparar tu mensaje de WhatsApp.
-            </p>
-          </div>
-
-          <div className="form-grid">
-            <label className="field">
-              <span>Nombre completo *</span>
-              <input
-                name="nombre"
-                value={form.nombre}
-                onChange={updateField}
-                placeholder="¿Cómo te llamas?"
-                autoComplete="name"
-                required
-              />
-            </label>
-
-            <label className="field">
-              <span>Teléfono de contacto *</span>
-              <input
-                name="telefono"
-                type="tel"
-                value={form.telefono}
-                onChange={updateField}
-                placeholder="Tu número de contacto"
-                autoComplete="tel"
-                required
-              />
-            </label>
-
-            <label className="field field-full">
-              <span>Correo electrónico (opcional)</span>
-              <input
-                name="correo"
-                type="email"
-                value={form.correo}
-                onChange={updateField}
-                placeholder="tunombre@correo.com"
-                autoComplete="email"
-              />
-            </label>
-
-            <label className="field field-full">
-              <span>¿Qué tipo de situación viviste? *</span>
-              <select
-                name="tipoActivo"
-                value={form.tipoActivo}
-                onChange={updateField}
-                required
-              >
-                <option value="">Selecciona la opción más cercana a tu caso</option>
-                <option value="Transferencia bancaria por una posible estafa">
-                  Realicé una transferencia por una posible estafa
-                </option>
-                <option value="Fraude relacionado con una inversión">
-                  Perdí dinero en una inversión
-                </option>
-                <option value="Plataforma de inversión que no permite retirar dinero">
-                  Una plataforma no me permite retirar mi dinero
-                </option>
-                <option value="Estafa relacionada con criptomonedas o Forex">
-                  Estafa relacionada con criptomonedas o Forex
-                </option>
-                <option value="Fraude mediante compras o ventas por internet">
-                  Fraude en una compra o venta por internet
-                </option>
-                <option value="Cargo o movimiento de dinero que no reconozco">
-                  Tengo cargos o movimientos que no reconozco
-                </option>
-                <option value="Dinero entregado a una persona o empresa">
-                  Entregué dinero a una persona o empresa y no obtuve lo acordado
-                </option>
-                <option value="Otra situación relacionada con pérdida de dinero">
-                  Otra situación relacionada con pérdida de dinero
-                </option>
-              </select>
-            </label>
-
-            <label className="field field-full">
-              <span>Cuéntanos brevemente qué sucedió *</span>
-              <textarea
-                name="descripcion"
-                value={form.descripcion}
-                onChange={updateField}
-                placeholder="Por ejemplo: cómo realizaste el pago, cuándo ocurrió y qué pasó después..."
-                rows="4"
-                maxLength="1500"
-                required
-              />
-              <small className="character-count">
-                {form.descripcion.length}/1500 caracteres
-              </small>
-            </label>
-          </div>
-
-
-          {error && (
-            <p className="form-error" role="alert">
-              {error}
-            </p>
-          )}
-
-          <button className="form-submit" type="submit">
+          <a
+            className="contact-whatsapp-link"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span>💬</span>
-            Recibir orientación mediante WhatsApp
-            <span className="submit-arrow">↗</span>
-          </button>
-
-          <p className="form-footnote">
-            WhatsApp se abrirá para que revises el mensaje y decidas enviarlo.
-            El envío no se realiza automáticamente.
-          </p>
-        </form>
+            Contactar por WhatsApp
+            <span>↗</span>
+          </a>
+        </div>
       </div>
     </section>
   );
 }
-
-import Footer from "./components/Footer";
 
 export default function App() {
   useReveal();
@@ -560,12 +509,10 @@ export default function App() {
       <main className="saf-home">
         <Hero />
         <EmojiTicker />
-        <IntroSection />
         <ServicesSection />
         <ProcessSection />
         <ContactSection />
       </main>
-
     </>
   );
 }

@@ -2458,3 +2458,299 @@
     transform: none;
   }
 }
+
+/* =========================================================
+   HERO ACTUAL — FORMULARIO DE PRIMER CONTACTO
+   ========================================================= */
+
+.saf-home .ARF-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 75px 0 25px;
+  background:
+    linear-gradient(90deg, transparent 0 49.9%, rgba(12,59,46,.055) 50%, transparent 50.1%),
+    var(--saf-cream);
+  background-size: 140px 100%, auto;
+}
+
+.saf-home .ARF-hero .hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 48px;
+  min-height: 550px;
+}
+
+.saf-home .hero-form-visual {
+  position: relative;
+  min-width: 0;
+  animation: saf-arrive 1000ms 120ms ease both;
+}
+
+.saf-home .hero-contact-form {
+  width: 100%;
+  padding: 30px;
+  border-radius: 0 65px 0 0;
+}
+
+.saf-home .hero-contact-form .form-heading {
+  margin-bottom: 22px;
+}
+
+.saf-home .hero-contact-form .form-heading h3 {
+  margin: 12px 0 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.saf-home .hero-contact-form .form-heading > p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.saf-home .hero-contact-form .form-grid {
+  gap: 15px;
+}
+
+.saf-home .hero-time-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 9px;
+}
+
+.saf-home .hero-time-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.saf-home .hero-time-fields small {
+  color: var(--saf-muted);
+  font-size: 12px;
+}
+
+.saf-home .hero-time-fields input {
+  width: 100%;
+  min-width: 0;
+}
+
+.saf-home .hero-contact-form .form-submit {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.saf-home .hero-contact-form .form-footnote {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   AJUSTES RESPONSIVE FINALES — HERO CON FORMULARIO
+   ========================================================= */
+
+/* Evita que elementos decorativos o animaciones creen scroll horizontal. */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.saf-home {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.saf-home .container {
+  width: min(1160px, calc(100% - 64px));
+}
+
+/* En pantallas grandes aprovechamos mejor el ancho disponible. */
+@media (min-width: 1200px) {
+  .saf-home .container {
+    width: min(1420px, calc(100% - 96px));
+  }
+
+  .saf-home .ARF-hero {
+    padding-top: 82px;
+    padding-bottom: 34px;
+  }
+
+  .saf-home .ARF-hero .hero-layout {
+    grid-template-columns: minmax(0, .9fr) minmax(560px, 1.1fr);
+    gap: clamp(55px, 5vw, 88px);
+    min-height: 650px;
+  }
+
+  .saf-home .hero-content h1 {
+    font-size: clamp(58px, 5vw, 82px);
+  }
+
+  .saf-home .hero-description {
+    max-width: 540px;
+    font-size: 21px;
+  }
+
+  .saf-home .hero-contact-form {
+    padding: clamp(30px, 2.5vw, 42px);
+  }
+
+  .saf-home .hero-contact-form .form-heading h3 {
+    font-size: clamp(34px, 2.7vw, 43px);
+  }
+}
+
+@media (min-width: 1600px) {
+  .saf-home .container {
+    width: min(1520px, calc(100% - 120px));
+  }
+
+  .saf-home .ARF-hero .hero-layout {
+    grid-template-columns: minmax(0, .92fr) minmax(620px, 1.08fr);
+    gap: 90px;
+  }
+}
+
+/* Los títulos de los campos 5 y 6 quedan alineados en computadora. */
+@media (min-width: 901px) {
+  .saf-home .hero-contact-form .form-grid > .field:nth-last-child(-n + 2) > span {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.6em;
+  }
+}
+
+/* El formulario superior se adapta sin comprimir sus controles. */
+.saf-home .hero-form-visual,
+.saf-home .hero-contact-form,
+.saf-home .hero-contact-form .field,
+.saf-home .hero-contact-form .field input,
+.saf-home .hero-contact-form .field select {
+  min-width: 0;
+}
+
+.saf-home .hero-note {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 30px;
+  color: var(--saf-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.saf-home .hero-note .note-icon {
+  flex: 0 0 auto;
+  color: var(--saf-gold);
+  font-size: 21px;
+}
+
+/* El bloque inferior conserva su texto sin una segunda columna vacía. */
+.saf-home .contact-information-only {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 850px;
+}
+
+.saf-home .contact-information-only .contact-information {
+  max-width: 760px;
+}
+
+/* Tablet conserva la composición apilada que ya se veía correctamente. */
+@media (max-width: 900px) {
+  .saf-home .container {
+    width: min(100% - 48px, 760px);
+  }
+
+  .saf-home .ARF-hero .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+  }
+
+  .saf-home .hero-content h1 {
+    font-size: clamp(48px, 7vw, 68px);
+  }
+
+  .saf-home .hero-form-visual {
+    width: min(100%, 720px);
+    margin-inline: auto;
+  }
+
+  .saf-home .hero-contact-form {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .saf-home .container {
+    width: calc(100% - 36px);
+  }
+
+  .saf-home .ARF-hero {
+    padding: 45px 0 24px;
+  }
+
+  .saf-home .ARF-hero .hero-layout {
+    gap: 25px;
+  }
+
+  .saf-home .hero-content h1 {
+    font-size: clamp(42px, 11vw, 58px);
+    line-height: 1.1;
+  }
+
+  .saf-home .hero-description {
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .saf-home .hero-note {
+    align-items: flex-start;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+
+  .saf-home .hero-contact-form {
+    padding: 23px 18px;
+    border-radius: 0 35px 0 0;
+  }
+
+  .saf-home .hero-contact-form .form-heading h3 {
+    font-size: clamp(29px, 8vw, 35px);
+  }
+
+  .saf-home .hero-contact-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .saf-home .hero-contact-form .field-full {
+    grid-column: auto;
+  }
+
+  .saf-home .hero-time-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .saf-home .container {
+    width: calc(100% - 28px);
+  }
+
+  .saf-home .hero-contact-form {
+    padding-inline: 15px;
+  }
+
+  .saf-home .hero-time-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
