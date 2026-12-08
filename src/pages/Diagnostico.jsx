@@ -187,7 +187,7 @@ export default function Diagnostico() {
     ].join("\n");
 
   const submit = () => {
-    const whatsappNumber = "5520870671";
+    const whatsappNumber = "5574542853";
 
     if (!whatsappNumber) {
       setError(

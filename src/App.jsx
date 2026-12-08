@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import "./App.css";
 
-const WHATSAPP_NUMBER = "5520870671";
+const WHATSAPP_NUMBER = "5574542853";
 
 const services = [
   {
