@@ -5,6 +5,17 @@ import "./App.css";
 
 const WHATSAPP_NUMBER = "5574542853";
 
+// En computadora abre WhatsApp Web; en celular utiliza WhatsApp.
+const getWhatsAppUrl = (message) => {
+  const phone = `52${WHATSAPP_NUMBER}`;
+  const encodedMessage = encodeURIComponent(message);
+  const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+  return isDesktop
+    ? `https://web.whatsapp.com/send?phone=${phone}&text=${encodedMessage}`
+    : `https://wa.me/${phone}?text=${encodedMessage}`;
+};
+
 const services = [
   {
     icon: "🔎",
@@ -144,7 +155,7 @@ function Hero() {
       `¿Hace cuánto tiempo ocurrió?: ${form.tiempo}`,
     ].join("\n");
 
-    const url = `https://wa.me/52${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = getWhatsAppUrl(message);
 
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -453,11 +464,10 @@ function ProcessSection() {
 }
 
 function ContactSection() {
-  const message = encodeURIComponent(
-    "Hola, ARF. Me gustaría recibir orientación sobre mi situación."
-  );
+  const message =
+    "Hola, ARF. Me gustaría recibir orientación sobre mi situación.";
 
-  const whatsappUrl = `https://wa.me/52${WHATSAPP_NUMBER}?text=${message}`;
+  const whatsappUrl = getWhatsAppUrl(message);
 
   return (
     <section
