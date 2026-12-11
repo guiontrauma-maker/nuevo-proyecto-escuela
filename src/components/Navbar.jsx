@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import WhatsAppButton from "./WhatsAppButton";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -72,6 +73,10 @@ export default function Navbar() {
           >
             Diagnóstico
           </a>
+
+          <div className="nav-whatsapp" onClick={closeMenu}>
+            <WhatsAppButton />
+          </div>
         </nav>
       </div>
     </header>

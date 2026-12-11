@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import "./App.css";
-import WhatsAppButton from "./components/WhatsAppButton";
+
 
 const WHATSAPP_NUMBER = "5574542853";
 
@@ -126,7 +126,6 @@ function EmojiTicker() {
 function Hero() {
   const [form, setForm] = useState({
     nombre: "",
-    telefono: "",
     correo: "",
     horarioDesde: "",
     horarioHasta: "",
@@ -218,18 +217,7 @@ function Hero() {
                 />
               </label>
 
-              <label className="field">
-                <span>2. Número de teléfono *</span>
-                <input
-                  name="telefono"
-                  type="tel"
-                  value={form.telefono}
-                  onChange={updateField}
-                  placeholder="Número de teléfono"
-                  autoComplete="tel"
-                  required
-                />
-              </label>
+          
 
               <label className="field field-full">
                 <span>3. Correo electrónico *</span>
@@ -525,7 +513,6 @@ export default function App() {
         <ContactSection />
       </main>
 
-      <WhatsAppButton />
     </>
   );
 }

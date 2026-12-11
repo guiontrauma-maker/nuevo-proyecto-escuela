@@ -1,3 +1,4 @@
+
 /* NAVBAR PRINCIPAL */
 .site-header {
   position: sticky;
@@ -24,7 +25,7 @@
   background: transparent !important;
 }
 
-/* LOGO */
+/* LOGO - SIN CAMBIOS */
 .brand {
   display: flex;
   align-items: center;
@@ -48,7 +49,7 @@
 .main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(22px, 3.5vw, 42px);
+  gap: clamp(16px, 2vw, 28px);
   background: transparent !important;
 }
 
@@ -56,9 +57,10 @@
   position: relative;
   padding-block: 10px;
   color: #0C3B2E;
-  font-size: 13px;
+  font-size: 17px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
 
@@ -83,6 +85,28 @@
 .main-nav > a:hover::after,
 .main-nav > a[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+/* BOTÓN WHATSAPP EN EL MENÚ */
+.nav-whatsapp {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-whatsapp a {
+  padding: 14px 22px !important;
+  border-radius: 8px !important;
+  background: #25D366 !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.10);
+}
+
+.nav-whatsapp a:hover {
+  background: #1ebe5b !important;
 }
 
 /* BOTÓN DEL MENÚ */
@@ -147,6 +171,17 @@
 
   .main-nav > a::after {
     display: none;
+  }
+
+  .nav-whatsapp {
+    padding-top: 16px;
+  }
+
+  .nav-whatsapp a {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+    text-align: center;
   }
 }
 
