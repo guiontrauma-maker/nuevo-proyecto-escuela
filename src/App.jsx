@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import "./App.css";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 const WHATSAPP_NUMBER = "5574542853";
 
@@ -516,13 +517,15 @@ export default function App() {
     <>
       <Navbar />
 
-      <main className="saf-home">
+        <main className="saf-home">
         <Hero />
         <EmojiTicker />
         <ServicesSection />
         <ProcessSection />
         <ContactSection />
       </main>
+
+      <WhatsAppButton />
     </>
   );
 }
